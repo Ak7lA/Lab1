@@ -13,17 +13,17 @@ CREATE TABLE IF NOT EXISTS public."Correspondence"
 
 CREATE TABLE IF NOT EXISTS public."Reception"
 (
-    tracking_number integer NOT NULL,
+    receipt_id integer NOT NULL,
     post_office_code integer NOT NULL,
+    tracking_number integer NOT NULL,
     acceptance_datetime timestamp with time zone NOT NULL,
     declared_value numeric(10,2),
     total_shipping_cost numeric(10,2) NOT NULL,
     is_paid boolean NOT NULL,
     dispatch_datetime timestamp with time zone,
-    CONSTRAINT "Reception_pkey" PRIMARY KEY (tracking_number),
-    CONSTRAINT "Reception_tracking_number_fkey" FOREIGN KEY (tracking_number)
+    CONSTRAINT "Reception_pkey" PRIMARY KEY (receipt_id),
+    CONSTRAINT fk_correspondence FOREIGN KEY (tracking_number)
         REFERENCES public."Correspondence" (tracking_number) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION
-        NOT VALID
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
 )
