@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS public."Correspondence"
     sender_code integer NOT NULL,
     stamps_amount numeric(10,2) NOT NULL,
     CONSTRAINT "Correspondence_pkey" PRIMARY KEY (tracking_number)
-)
+);
 
 CREATE TABLE IF NOT EXISTS public."Reception"
 (
